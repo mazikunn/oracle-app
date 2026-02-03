@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>オラクル診断ツール（Web版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="title">オラクル診断ツール</span>
+      <span class="badge"></span>
+    </div>
+    <button id="btnReset" class="btn btn-ghost" title="最初から">リセット</button>
+  </header>
+
+  <main class="container">
+<section id="viewHome" class="view view-active">
+  <div class="card hero">
+    <div class="hero-left">
+      <h1>いまのあなたの“流れ”を、やさしく見える化します</h1>
+      <p class="sub">
+        20問の質問に答えると、あなたの状態を5タイプ（光・響・道・和・翔）で表示します。<br />
+        まずは気楽に、直感で選んでください。
+      </p>
+      <ul class="check">
+        <li>所要時間：約2〜3分</li>
+        <li>回答はこの端末内にのみ保存</li>
+      </ul>
+
+      <div class="actions">
+        <button id="btnStart" class="btn btn-primary">診断をはじめる</button>
+        <button id="btnHow" class="btn btn-secondary">使い方</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="howto" class="card hidden">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li><b>診断をはじめる</b>を押す</li>
+      <li>各質問で A〜D を選ぶ</li>
+      <li>結果でタイプとメッセージを確認</li>
+    </ol>
+  </div>
+</section>
+
+
+    <section id="viewQuiz" class="view">
+      <div class="card quiz">
+        <div class="quiz-top">
+          <div class="progress"><div id="progressBar" class="bar"></div></div>
+          <div class="progress-meta">
+            <span id="qCount">Q01 / 20</span>
+            <span id="qGroup">光（ひかり）</span>
+          </div>
+        </div>
+
+        <h2 id="qText" class="qtext">質問</h2>
+
+        <div class="choices" id="choices"></div>
+
+        <div class="quiz-bottom">
+          <button id="btnBack" class="btn btn-ghost">戻る</button>
+          <button id="btnNext" class="btn btn-primary" disabled>次へ</button>
+        </div>
+      </div>
+      <p class="muted center">※ 直感でOK。迷ったら「いまの自分」に近い方を選んでください。</p>
+    </section>
+
+    <section id="viewResult" class="view">
+      <div class="card result">
+        <div class="result-head">
+          <div>
+            <h2>診断結果</h2>
+            <p class="muted">あなたのタイプ：<b id="typeName">---</b></p>
+          </div>
+          <div class="result-actions">
+            <button id="btnPrint" class="btn btn-secondary">保存（印刷）</button>
+            <button id="btnRestart" class="btn btn-primary">もう一度</button>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-image">
+          <div id="cardDraw" class="card-draw hidden" aria-hidden="true">
+            <div class="card3d" id="card3d">
+              <div class="card-face card-back">
+                <img src="assets/types/sho.png" alt="">
+              </div>
+              <div class="card-face card-front">
+                <img id="drawFrontImg" src="" alt="">
+              </div>
+            </div>
+          </div>
+            <img id="typeImage" src="assets/ui/placeholder.png" alt="タイプ画像">
+          </div>
+
+          <div class="result-body">
+            <div class="pillrow">
+              <span class="pill" id="oracleCard">対応オラクルカード：--</span>
+              <span class="pill" id="totalScore"></span>
+            </div>
+
+            <h3>タイプ説明</h3>
+            <p id="typeDesc" class="para"></p>
+
+            <h3>カードメッセージ</h3>
+            <p id="cardMsg" class="para"></p>
+          </div>
+        </div>
+        <!-- ▼ ここから：診断結果の下に案内文を表示 -->
+        <div class="cta card cta-card">
+          <h3 class="cta-title">【さらに深く自分を知りたいあなたへ】</h3>
+
+          <p class="cta-text" id="ctaText"></p>
+
+          <div class="cta-link">
+            <a id="ctaLineLink" class="btn btn-primary"
+   href="https://lin.ee/NzwHml4"
+   target="_blank" rel="noopener">
+  ▼ LINE登録はこちら
+</a>
+<p class="muted small" id="ctaLineNote">タップするとLINE登録ページが開きます</p>
+
+          </div>
+        </div>
+        <!-- ▲ ここまで -->
+      </div> <!-- .card.result -->
+    </section>
+ 
+  </main>
+
+    <footer class="footer"><span>© oracle prototype</span></footer>
+
+<div id="gateOverlay" class="gate-overlay" aria-hidden="true">
+  <div class="gp-bg"></div>
+  <div class="gp-particles"></div>
+
+  <div class="gate-wrap" role="img" aria-label="光の門">
+    <div class="halo halo-1"></div>
+    <div class="halo halo-2"></div>
+
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+
+    <div class="core"></div>
+  </div>
+
+  <div class="butterfly-light"></div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
